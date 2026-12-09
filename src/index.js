@@ -44,6 +44,22 @@ function dig(target, ...keys) {
 }
 
 /**
+ * Read a known property and preserve its declared value type.
+ * @template {object} Target
+ * @template {keyof Target} Key
+ * @overload
+ * @param {Target} target - Object containing the property.
+ * @param {Key} key - Known key to read.
+ * @returns {Target[Key]} The resolved property value.
+ */
+/**
+ * Read a dynamic or nested path.
+ * @overload
+ * @param {unknown} target - Object to traverse.
+ * @param {...unknown} keys - Path segments to resolve.
+ * @returns {ReturnType<typeof digger>} The resolved value.
+ */
+/**
  * @param {any} target - Object to traverse.
  * @param {...any} keys - Path segments to resolve.
  * @returns {any} The resolved value.
