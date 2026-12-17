@@ -1,6 +1,8 @@
+/** @import {Digg, Digs, LookupKey, PickedValues} from "./lookup-types.js" */
+
 /**
  * @param {any} target - Object to traverse.
- * @param {any[]} keys - Path segments to resolve.
+ * @param {readonly any[]} keys - Path segments to resolve.
  * @param {{callFunctions?: boolean, throwError?: boolean}} options - Lookup behavior flags.
  * @returns {any} The resolved value, or undefined when missing unless throwing.
  */
@@ -44,45 +46,28 @@ function dig(target, ...keys) {
 }
 
 /**
- * Read a known property and preserve its declared value type.
- * @template {object} Target
- * @template {keyof Target} Key
- * @overload
- * @param {Target} target - Object containing the property.
- * @param {Key} key - Known key to read.
- * @returns {Target[Key]} The resolved property value.
+ * Read a literal path, preserving its declared leaf type.
+ * @type {Digg}
  */
-/**
- * Read a dynamic or nested path.
- * @overload
- * @param {unknown} target - Object to traverse.
- * @param {...unknown} keys - Path segments to resolve.
- * @returns {ReturnType<typeof digger>} The resolved value.
- */
-/**
- * @param {any} target - Object to traverse.
- * @param {...any} keys - Path segments to resolve.
- * @returns {any} The resolved value.
- */
-function digg(target, ...keys) {
+const digg = (target, ...keys) => {
   return digger(target, keys, {throwError: true})
 }
 
 /**
- * @param {any} target - Object to pick from.
- * @param  {...any} keys - Keys to require and return.
- * @returns {any} An object containing the requested keys.
+ * Pick required top-level properties and preserve their declared types.
+ * @type {Digs}
  */
-function digs(target, ...keys)  {
+const digs = (target, ...keys) => {
+  const source = /** @type {Record<LookupKey, unknown>} */ (target)
+  /** @type {Record<LookupKey, unknown>} */
   const result = {}
 
-  for(let key of keys) {
-    if (!(key in target)) throw new Error(`Target didn't contain expected key: ${key}`)
-
-    result[key] = target[key]
+  for (const key of keys) {
+    if (!(key in source)) throw new Error(`Target didn't contain expected key: ${String(key)}`)
+    result[key] = source[key]
   }
 
-  return result
+  return /** @type {PickedValues<typeof target, typeof keys>} */ (result)
 }
 
 export {dig, digg, digger, digs}
