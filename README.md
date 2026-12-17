@@ -66,3 +66,8 @@ This throws if `object` does not contain the requested top-level keys.
 ```js
 const {firstKey, secondKey} = digs(object, "firstKey", "secondKey")
 ```
+
+`digg` infers the value type of a literal path through a typed object, including array indexes.
+`digs` preserves the types of only the keys it picks. A required lookup still can return
+`undefined` when the key is present with that value. An unchecked object or dynamic path
+produces `unknown`, so validate the result before using it.

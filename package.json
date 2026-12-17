@@ -31,7 +31,7 @@
     "lint": "eslint .",
     "prepublishOnly": "npm run build",
     "test": "jasmine",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --project tsconfig.type-tests.json",
     "watch": "tsc -w"
   }
 }
