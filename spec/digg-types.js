@@ -54,3 +54,17 @@ digg(optional, "maybe", "name").toUpperCase()
 digg(optional, "leaf").toUpperCase()
 // @ts-expect-error An existing key can still have an undefined value.
 digs(optional, "leaf").leaf.toUpperCase()
+
+class TableSettings {
+  settings = {columns: [{name: "Name"}]}
+
+  columnName() {
+    /** @type {TableSettings} */
+    const table = this
+    const {settings} = digs(table, "settings")
+
+    return digg(settings, "columns", 0, "name").toUpperCase()
+  }
+}
+
+new TableSettings().columnName()
